@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：執権政治・御成敗式目</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #0f172a 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-scale-balanced"></i> 高校日本史探究 プリントNo.20 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>執権政治・御成敗式目 クイズ</span>
+        </h1>
+        <p class="text-indigo-100 text-xs md:text-sm mt-1">北条氏の台頭（十三人の合議制・他氏排斥）・承久の乱と新補地頭・六波羅探題・連署と評定衆・御成敗式目（51箇条と史料）を完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-indigo-700 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-scroll"></i><i class="fa-solid fa-landmark-dome"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">執権政治＆御成敗式目 マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                全20問の4択形式問題です。<br>
+                プリントNo.20の重要事項（頼朝死後の北条氏による他氏排斥・源家断絶と摂家将軍・承久の乱の原因と結果・新補地頭と新補率法・六波羅探題・連署と評定衆・御成敗式目の条文と北条泰時書状）を完全網羅！
+            </p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-4 mb-6 text-left border border-indigo-200">
+                <h3 class="font-bold text-indigo-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-indigo-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 北条氏の有力御家人排斥順＆御成敗式目の原漢文・泰時書状まとめ付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-indigo-700 to-slate-800 hover:from-indigo-600 hover:to-slate-700 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-indigo-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-indigo-700 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 20</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-indigo-700 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-indigo-700 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-indigo-700 tracking-wider uppercase">執権政治・御成敗式目 (No.20)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-indigo-700 mb-4">ランク判定中...</p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-5 mb-5 border border-indigo-200">
+                <div class="text-xs text-indigo-800 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-indigo-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-indigo-800">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-indigo-900">20問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-indigo-700 hover:bg-indigo-600 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント20要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-indigo-100/80 text-xs">
+        高校日本史探究 授業プリントNo.20「執権政治・御成敗式目」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-indigo-600"></i> 執権政治・御成敗式目（No.20）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">プリント20の最重要ポイントを一気に整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-900 block mb-1">🛡️ 1. 北条氏の台頭と有力御家人の排斥</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li>1199年<b>源頼朝</b>死去 → 2代将軍<b>源頼家</b>の親裁停止・<b>十三人の合議制</b>開始。</li>
+                        <li>北条氏による他氏排斥：<b>梶原景時の乱</b>（1200）→ <b>比企能員の乱</b>（1203・頼家を伊豆修善寺に幽閉し翌年暗殺、弟の<b>源実朝</b>を3代将軍に擁立、<b>北条時政</b>が初代執権）→ <b>畠山重忠の乱</b>（1205）→ <b>牧氏の乱</b>（1205・平賀朝雅擁立未遂で時政失脚、<b>北条義時</b>が2代執権）→ <b>和田合戦</b>（1213・和田義盛を滅ぼし義時が<b>政所・侍所別当</b>を兼任）。</li>
+                        <li>1219年、<b>実朝が鶴岡八幡宮で公暁に暗殺</b>され源家将軍断絶 → 京都の摂関家から<b>藤原（九条）頼経（三寅）</b>を摂家将軍（藤原将軍）に迎える。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">⚔️ 2. 承久の乱（1221年）と戦後処理</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>後鳥羽上皇</b>の施策：皇室領荘園集約（経済）、<b>西面の武士</b>新設（軍事）、地頭罷免要求（政治）＋皇族将軍拒否 → 1221年、<b>北条義時追討の院宣</b>を発布。</li>
+                        <li>尼将軍<b>北条政子</b>の演説で東国御家人を結集し、<b>北条泰時・時房</b>が上洛して幕府軍が勝利！</li>
+                        <li>戦後処理：3上皇配流（<b>後鳥羽→隠岐、順徳→佐渡、土御門→土佐</b>）と<b>仲恭天皇廃位</b>（後堀河天皇即位）／上皇方所領3000余箇所没収→<b>新補地頭</b>設置と<b>新補率法</b>（11町ごとに1町の給田、段別5升の加徴米）／<b>六波羅探題</b>設置（泰時・時房が就任、朝廷監視と西国御家人統轄）／<b>大田文</b>の作成。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-slate-100 rounded-xl border border-slate-300">
+                    <span class="font-bold text-slate-900 block mb-1">📜 3. 執権政治の確立と御成敗式目（1232年）</span>
+                    <ul class="list-disc list-inside space-y-1 text-slate-900">
+                        <li>3代執権<b>北条泰時</b>の改革：<b>連署</b>設置（1225・初代は<b>北条時房</b>）、<b>評定衆</b>設置（1225・11名による合議政治の制度化）。</li>
+                        <li><b>御成敗式目（貞永式目：1232年・全51箇条）</b>：頼朝以来の先例と武家社会の道理（慣習・道徳）を成文化した<b>最初の本格的な武家法</b>（律令や公家法・本所法とは併存し、幕府の裁判権に属する範囲のみに適用）。</li>
+                        <li>主要規定・史料：<b>大犯三ヵ条</b>、地頭の年貢抑留禁止、<b>当知行20年（年紀法）</b>、<b>女人養子</b>の承認、泰時が弟<b>北条重時</b>に宛てた書状（「<b>ただ道理のおすところを記され候者也</b>」）。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM System
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            // 正解ファンファーレチャイム
+            playCorrect() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(523.25, 'triangle', now, 0.14, 0.25);        // C5
+                this.playTone(659.25, 'triangle', now + 0.08, 0.14, 0.25); // E5
+                this.playTone(783.99, 'triangle', now + 0.16, 0.14, 0.25); // G5
+                this.playTone(1046.50, 'sine', now + 0.24, 0.4, 0.28);     // C6
+            }
+
+            // 不正解ブザー音
+            playWrong() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(155.56, 'sawtooth', now, 0.2, 0.2);          // D#3
+                this.playTone(130.81, 'sawtooth', now + 0.18, 0.35, 0.22); // C3
+            }
+
+            // テスト完了ファンファーレ
+            playFinish() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    this.playTone(freq, 'triangle', now + i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-indigo-700';
+                sound.init();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (20 Questions - Sheet No.20)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 頼朝の死と十三人の合議制 (No.20)",
+                question: "1199年に初代将軍・源頼朝が急死したあと、2代将軍・源頼家の独裁（親裁）を停止させるために導入された政治体制として、正しいものはどれか？",
+                correctAnswer: "北条時政・義時や大江広元・和田義盛ら有力御家人13人による合議制",
+                dummyAnswers: [
+                    "北条泰時が新設した11名の評定衆による合議制",
+                    "後白河法皇が設置した10名の議奏公卿による合議制",
+                    "足利尊氏と直義が分担した二頭政治"
+                ],
+                explanation: "1199年の頼朝死去後、若年の2代将軍・源頼家の専制を抑えるため、訴訟の親裁を停止して北条時政・義時、大江広元、三善康信、梶原景時、比企能員、和田義盛ら「有力御家人13人の合議制」が発足しました。"
+            },
+            {
+                category: "2. 北条氏による他氏排斥（1200〜1203年） (No.20)",
+                question: "北条氏が幕府内部の有力御家人を次々と排除していく過程で、1203年に起きた「比企能員の乱（ひきよしかずのらん）」の経過と結果として正しいものはどれか？",
+                correctAnswer: "北条時政が頼家の外戚・比企能員を滅ぼし、頼家を伊豆修善寺に幽閉（翌年暗殺）して弟の源実朝を3代将軍に擁立し、時政が初代執権に就任した。",
+                dummyAnswers: [
+                    "比企能員が北条時政・義時親子を滅ぼし、源頼家の親政を復活させた。",
+                    "北条義時が侍所別当の和田義盛を滅ぼし、政所と侍所の別当を兼任した。",
+                    "梶原景時が御家人66名の連判状によって追放され、駿河で討たれた。"
+                ],
+                explanation: "1200年の「梶原景時の乱」に続き、1203年に2代将軍頼家が病に倒れると、頼家の外戚であった比企能員と北条時政が対立。時政は能員を謀殺して頼家を伊豆修善寺へ幽閉（1204年暗殺）し、12歳の弟・源実朝を3代将軍に立てて自ら政所別当（初代執権）となりました。"
+            },
+            {
+                category: "3. 牧氏の乱と和田合戦（1205〜1213年） (No.20)",
+                question: "1205年の「牧氏の乱」と1213年の「和田合戦」を経て、北条義時が確立した権力構造として正しいものはどれか？",
+                correctAnswer: "牧氏の乱で父・時政が失脚したあと義時が2代執権となり、和田合戦で和田義盛を滅ぼして政所別当と侍所別当を兼任した。",
+                dummyAnswers: [
+                    "牧氏の乱で義時が失脚したあと、畠山重忠が執権となり幕府の実権を握った。",
+                    "和田合戦で和田義盛が北条義時を破り、侍所と政所の別当を独占した。",
+                    "牧氏の乱の直後に承久の乱が起こり、義時は隠岐島へ流罪となった。"
+                ],
+                explanation: "1205年、畠山重忠の乱に続いて、時政の後妻・牧の方が娘婿の平賀朝雅を将軍にしようとした「牧氏の乱」で時政が失脚し、義時が2代執権に就任。さらに1213年の「和田合戦」で初代侍所別当の和田義盛を滅ぼし、義時が政所別当と侍所別当を兼ねて幕府の軍事・行政の実権を完全に掌握しました。"
+            },
+            {
+                category: "4. 源家将軍の断絶と摂家将軍の擁立 (No.20)",
+                question: "1219年に3代将軍・源実朝が鶴岡八幡宮で頼家の子・公暁（くぎょう）に暗殺され源家将軍が断絶したあと、鎌倉幕府が京都から迎えた4代将軍は誰か？",
+                correctAnswer: "藤原（九条）頼経（幼名：三寅／摂家将軍・藤原将軍）",
+                dummyAnswers: [
+                    "宗尊親王（むねたかしんのう／皇族将軍・宮将軍）",
+                    "護良親王（もりよししんのう／征夷大将軍）",
+                    "足利尊氏（あしかがたかうじ／室町幕府初代将軍）"
+                ],
+                explanation: "幕府は当初、後鳥羽上皇の皇子を将軍（皇族将軍）に迎えようとしましたが上皇に拒否されたため、源頼朝の遠縁にあたる摂関家の幼君・藤原（九条）頼経（2歳・三寅）を4代将軍（摂家将軍・藤原将軍）として迎えました。"
+            },
+            {
+                category: "5. 後鳥羽上皇の倒幕準備（承久の乱前夜） (No.20)",
+                question: "1221年の「承久の乱」に先立ち、朝廷の権力回復をめざした後鳥羽上皇がとった施策の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "経済面：皇室領荘園の集約 ／ 軍事面：西面の武士の新設（北面の武士と併用） ／ 政治面：地頭の罷免要求",
+                dummyAnswers: [
+                    "経済面：勘合貿易の独占 ／ 軍事面：滝口の武者の創設 ／ 政治面：関白職の廃止",
+                    "経済面：公営田の設置 ／ 軍事面：健児の制の導入 ／ 政治面：記録荘園券契所の設置",
+                    "経済面：撰銭令の発布 ／ 軍事面：六波羅探題の創設 ／ 政治面：院政の廃止"
+                ],
+                explanation: "『新古今和歌集』の編纂（1205年）を命じたことでも知られる後鳥羽上皇は、皇室領荘園を集約して財源を固め、従来の「北面の武士」に加えて精鋭の「西面の武士」を新設し、幕府に地頭の罷免を要求するなど倒幕の機会をうかがいました。"
+            },
+            {
+                category: "6. 承久の乱（1221年）の経過と北条政子 (No.20)",
+                question: "1221年（承久3年）の「承久の乱」の経過に関する説明として、誤っているものはどれか？",
+                correctAnswer: "幕府内部の御家人がすべて後鳥羽上皇方に寝返ったため、北条義時は降伏して朝廷に政権を返上した。",
+                dummyAnswers: [
+                    "後鳥羽上皇は執権・北条義時追討の院宣を発し、畿内・西国の武士や寺社の僧兵・神人、一部の東国武士を動員した。",
+                    "動揺する東国御家人に対し、尼将軍・北条政子が故・頼朝の恩義を説く名演説を行って御家人たちを結集させた。",
+                    "北条泰時・時房が率いる19万騎の幕府軍が東海道・東山道・北陸道の三方から京都へ進撃し、わずか1カ月余りで上皇方を打ち破った。"
+                ],
+                explanation: "承久の乱では、尼将軍・北条政子の演説によって団結した東国御家人軍が、北条泰時・時房に率いられて京都へ進撃し、上皇方の軍を撃破して幕府側が圧勝しました。これにより公家政権に対する武家政権の優位が確定しました。"
+            },
+            {
+                category: "7. 承久の乱の戦後処理①：天皇・上皇の処分 (No.20)",
+                question: "承久の乱に勝利した鎌倉幕府が行った皇室に対する処分の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "後鳥羽上皇を隠岐、順徳上皇を佐渡、土御門上皇を土佐へ配流し、在位中の仲恭天皇を廃位して後堀河天皇を即位させた。",
+                dummyAnswers: [
+                    "後鳥羽上皇を伊豆、崇徳上皇を讃岐、後白河法皇を鳥羽殿へ幽閉した。",
+                    "後醍醐天皇を隠岐へ配流し、光明天皇を擁立して建武式目を制定した。",
+                    "後鳥羽上皇を大宰府へ左遷し、安徳天皇を再び即位させた。"
+                ],
+                explanation: "幕府は前代未聞の皇室処分を断行し、主謀者の後鳥羽上皇を隠岐（島根県）、積極派の順徳上皇（有職故実書『禁秘抄』の著者）を佐渡（新潟県）、討幕に消極的だったものの自ら希望した土御門上皇を土佐（のちに阿波）へ配流し、幼い仲恭天皇を廃位して後堀河天皇を即位させました。"
+            },
+            {
+                category: "8. 承久の乱の戦後処理②：新補地頭と新補率法 (No.20)",
+                question: "承久の乱後、幕府が上皇方貴族・武士から没収した3000余箇所の所領に新たに任命した「新補地頭（しんぽじとう）」の収入基準として定められた「新補率法（しんぽりっぽう）」の内容はどれか？",
+                correctAnswer: "11町ごとに1町の給田（直営地）と、段別5升の加徴米（かちょうまい）の徴収権",
+                dummyAnswers: [
+                    "収穫のすべてを地頭が独占し、朝廷や荘園領主への年貢納入を全面禁止とする規定",
+                    "1国につき1人の守護に全国の国衙領の半分を与える規定",
+                    "良民男子に2段、女子にその3分の2の口分田を6年ごとに班給する規定"
+                ],
+                explanation: "従来の慣例による収入（本補地頭）がない新しい地頭（新補地頭）に対して、幕府は1223年に「新補率法」を定め、①田畑11町につき1町の給田（免税の直営地）、②1段（反）につき5升の加徴米、③山野河海の収益の折半などを統一基準として認めました。"
+            },
+            {
+                category: "9. 承久の乱の戦後処理③：六波羅探題の設置 (No.20)",
+                question: "承久の乱の直後に京都の六波羅に設置され、初代長官（探題）に北条泰時・北条時房が就任した機関とその役割として、正しいものはどれか？",
+                correctAnswer: "機関名：六波羅探題（ろくはらたんだい） ／ 役割：朝廷の監視・京都の警備および西国御家人の統轄・裁判",
+                dummyAnswers: [
+                    "機関名：京都守護（きょうとしゅご） ／ 役割：平氏残党の追捕と日宋貿易の管理",
+                    "機関名：鎮西探題（ちんぜいたんだい） ／ 役割：元寇（モンゴル襲来）への防衛と九州の訴訟裁決",
+                    "機関名：鎌倉府（かまくらふ） ／ 役割：鎌倉公方と関東管領による東国10カ国の統治"
+                ],
+                explanation: "従来の「京都守護」を拡大・強化する形で1221年に「六波羅探題」が設置され、北条泰時（北方）と北条時房（南方）が初代探題に就任しました。朝廷の監視・皇位継承への介入権を握るとともに、畿内・西国の御家人統轄や裁判を担いました。"
+            },
+            {
+                category: "10. 執権政治の確立（北条泰時の改革） (No.20)",
+                question: "1224年に父・義時の死を受けて3代執権となった北条泰時が、翌1225年に有力御家人との協調・合議体制を制度化するために新設した2つの役職・機関の組み合わせとして正しいものはどれか？",
+                correctAnswer: "連署（れんしょ：初代は北条時房）と評定衆（ひょうじょうしゅう：11名の合議機関）",
+                dummyAnswers: [
+                    "引付衆（ひきつけしゅう）と得宗（とくそう）",
+                    "管領（かんれい）と四職（ししき）",
+                    "大老（たいろう）と老中（ろうじゅう）"
+                ],
+                explanation: "北条泰時は一族の叔父・北条時房を執権の補佐役である「連署」（事実上の副執権）に任命し、さらに中原師員・三浦義村・二階堂行村ら11名の有力御家人や実務官僚からなる最高政務・裁判機関「評定衆」を創設して合議制による執権政治を確立しました。"
+            },
+            {
+                category: "11. 鎌倉幕府の統治機構の全体像 (No.20)",
+                question: "執権政治確立期における鎌倉幕府の統治機構に関する説明として、誤っているものはどれか？",
+                correctAnswer: "六波羅探題は東国の守護・地頭のみを監督し、畿内・西国の公領・荘園には幕府の支配は一切及ばなかった。",
+                dummyAnswers: [
+                    "将軍の下に執権・連署が置かれ、評定衆による評定会議が幕政の最高意思決定と裁判を行った。",
+                    "のちに5代執権・北条時頼の時代には、裁判の迅速化・公正化を図るため評定衆を補佐する「引付衆（引付会議）」が設置された。",
+                    "中央には一般政務・財政の政所、訴訟事務の問注所、軍事・警察の侍所が置かれ、地方には守護・地頭や六波羅探題が配置された。"
+                ],
+                explanation: "承久の乱後、畿内・西国の公領・荘園にも新補地頭が多数配置され、西国の守護・地頭・御家人は「六波羅探題」の統轄下に置かれるなど、幕府の支配権は西国へと大きく拡大しました。"
+            },
+            {
+                category: "12. 御成敗式目（貞永式目）の制定目的 (No.20)",
+                question: "1232年（貞永元年）に3代執権・北条泰時が制定した全51箇条の「御成敗式目（貞永式目）」の主な制定目的として、最も適切なものはどれか？",
+                correctAnswer: "承久の乱後に増加した地頭と荘園領主の土地紛争などに対し、御家人間の裁判を公平に行うための明確な基準を確立すること。",
+                dummyAnswers: [
+                    "公家法（律令）や本所法をすべて廃止し、朝廷や貴族・寺社にも武家法を強制適用すること。",
+                    "守護大名の参勤交代や武家諸法度の遵守を義務づけ、幕藩体制を完成させること。",
+                    "全国の農民に検地と刀狩を徹底し、兵農分離を進めること。"
+                ],
+                explanation: "承久の乱後、新補地頭の増加に伴って地頭と荘園領主、あるいは御家人同士の土地紛争が急増したため、源頼朝以来の先例と武家社会の慣習・道徳（道理）を明文化して公平な裁判基準を示すために「御成敗式目（51箇条）」が制定されました。"
+            },
+            {
+                category: "13. 御成敗式目の適用範囲と法体系の併存 (No.20)",
+                question: "御成敗式目の適用範囲および当時の日本の法体系に関する説明として、正しいものはどれか？",
+                correctAnswer: "御成敗式目は幕府の勢力範囲（御家人や地頭など幕府の裁判権に属する者）のみに適用され、朝廷の公家法（新制など）や荘園領主の本所法と併存した。",
+                dummyAnswers: [
+                    "御成敗式目は天皇や公卿を含む日本全国のすべての住民に適用され、律令は完全に効力を失った。",
+                    "御成敗式目は一度制定されたあと、追加や修正（追加法）を行うことは一切禁止されていた。",
+                    "御成敗式目は漢文ではなくすべて平がなで書かれており、室町幕府には継承されなかった。"
+                ],
+                explanation: "御成敗式目は「公武二元的支配」のもとで幕府の裁判権が及ぶ範囲のみに適用され、公家法・本所法と併存しました。また必要に応じて「式目追加（追加法）」が制定され、のちの室町幕府や戦国大名の分国法にも大きな影響を与えました。"
+            },
+            {
+                category: "14. 御成敗式目の条文①：守護の職務（大犯三ヵ条） (No.20)",
+                question: "御成敗式目の条文「一、諸国守護人奉行の事。右、右大将家の御時定め置かるる所は、大番催促・謀叛・殺害人（付たり夜討・強盗・山賊・海賊）等の事なり。」における「右大将家」とは誰を指すか？",
+                correctAnswer: "源頼朝（みなもとのよりとも）",
+                dummyAnswers: [
+                    "北条時政（ほうじょうときまさ）",
+                    "後鳥羽上皇（ごとばじょうこう）",
+                    "平清盛（たいらのきよもり）"
+                ],
+                explanation: "「右大将家」とは、右近衛大将に任じられた初代将軍・源頼朝のことです。式目では、頼朝時代に定められた守護の職務「大犯三ヵ条（大番催促・謀叛人逮捕・殺害人逮捕）」の範囲を守り、国司や荘園領主の権限を侵害しないよう規定しています。"
+            },
+            {
+                category: "15. 御成敗式目の条文②：地頭の年貢抑留の禁止 (No.20)",
+                question: "御成敗式目の条文「一、諸国地頭、年貢所当を抑留せしむる事。右、年貢を抑留するの由、本所の訴訟有らば、即ち結解（けちげ）を遂げ勘定を請くべし。」の内容として、正しいものはどれか？",
+                correctAnswer: "地頭が荘園領主（本所）に納めるべき年貢を横領（抑留）して訴えられた場合は、直ちに決算（結解）を行って監査を受けなければならない。",
+                dummyAnswers: [
+                    "地頭は荘園領主（本所）からの訴訟を無視して、年貢をすべて自分のものにしてよい。",
+                    "荘園領主（本所）は地頭を自由に罷免して、新しい地頭を勝手に任命してよい。",
+                    "地頭が年貢を横領した場合は、ただちに死罪に処する。"
+                ],
+                explanation: "承久の乱後に増加した地頭による年貢の横領（抑留）を戒め、本所（荘園領主）から訴えられた場合は速やかに決算（結解）して不足分を弁済し、従わない場合は地頭職を没収（改易）するなどの厳しい規定が設けられました。"
+            },
+            {
+                category: "16. 御成敗式目の条文③：年紀法（当知行20年） (No.20)",
+                question: "御成敗式目の条文「一、御下文を帯すと雖も知行せしめず、年序を経る所領の事。右、当知行の後、廿ヶ年を過ぎば、大将家の例に任せて理非を論ぜず改替に能はず。」が定める重要な法原則はどれか？",
+                correctAnswer: "現在の事実上の支配（当知行）が20年を過ぎれば、たとえ相手が将軍の下文を持っていても理非を問わず所有権を動かさない（年紀法・取得時効）。",
+                dummyAnswers: [
+                    "将軍の安堵の下文さえ持っていれば、何十年土地を放置していても必ず取り戻せる。",
+                    "御家人の所領は20年ごとにすべて幕府に返還し、改めて班給し直す。",
+                    "20年以上経過した借金はすべて帳消しにする（徳政令）。"
+                ],
+                explanation: "これは「年紀法（ねんきほう）」と呼ばれる取得時効の原則で、実際に土地を支配（当知行）して20年が経過していれば、本来の権利文書（下文）を持つ者が現れても所有権を覆さないとする現実重視のルールです。"
+            },
+            {
+                category: "17. 御成敗式目の条文④：女子の財産権と養子 (No.20)",
+                question: "御成敗式目の条文「一、譲り与ふる所領を女子に養子と為す事。右、法意の如くばこれを許さずと雖も、大将家御時以来当世に至るまで、其の子無きの女人等、所領を養子に譲り与ふる事、不易の法勝計すべからず。」から読み取れる鎌倉時代の女性の地位の特徴はどれか？",
+                correctAnswer: "律令（法意）では認められていなかった、子のない女性が所領を養子に譲ることが頼朝以来の慣習として認められるなど、武家女性の財産権が保障されていた。",
+                dummyAnswers: [
+                    "武家の女性は一切の所領を所有することができず、すべて長男だけが単独相続した。",
+                    "律令の規定どおりに、女性は養子をとることも所領を譲ることも厳しく禁止された。",
+                    "女性でも征夷大将軍や執権に就任することが公式に認められた。"
+                ],
+                explanation: "律令（法意）では女性の養子縁組や財産処分権は制限されていましたが、鎌倉時代の武家社会では女子への所領譲与（分割相続）や、子のない女子が養子に所領を譲ることが認められるなど、女性の財産権が比較的強く保障されていました（のち南北朝〜室町期に単独相続へ変化）。"
+            },
+            {
+                category: "18. 北条泰時書状（御成敗式目唯浄裏書）の読解 (No.20)",
+                question: "1232年9月11日付で北条泰時が六波羅探題として在京中の弟・重時に宛てて式目制定の趣旨を説明した書状の有名な一節として、正しいものはどれか？",
+                correctAnswer: "「まことにさせる本文にすがりたる事候はねども、ただ道理のおすところを記され候者也。」",
+                dummyAnswers: [
+                    "「此の世をば我が世とぞ思ふ望月の かけたることも無しと思へば」",
+                    "「一天四海ノ巨害ナリトキコシメシモチタリ」",
+                    "「凡そ日本国は神国なり、天祖はじめて基をひらき、日神ながく統を伝へ給ふ」"
+                ],
+                explanation: "北条泰時は弟・重時への手紙の中で、「（式目は）特定の漢籍や律令の条文（本文）を根拠にしたものではないが、ただ武家社会の『道理（社会通念・道徳）』の示すところを記したものである。これにより京都の朝廷の政治や律令の掟が少しでも改められるわけではない」と明快に述べています。"
+            },
+            {
+                category: "19. 承久の乱と大田文の作成 (No.20)",
+                question: "承久の乱後、鎌倉幕府が新補地頭の配置や年貢・公事の賦課を正確に行うために、諸国ごとに田畑の面積・領有関係（荘園・公領の別や領主名）を調査・登録させて作成した台帳を何というか？",
+                correctAnswer: "大田文（おおたぶみ）",
+                dummyAnswers: [
+                    "庚午年籍（こうごねんじゃく）",
+                    "検地帳（けんちちょう）",
+                    "御家人交名（ごけにんきょうみょう）"
+                ],
+                explanation: "幕府は承久の乱後、国ごとに守護や在庁官人に命じて一国単位の土地台帳である「大田文（おおたぶみ）」を作成させ、全国の荘園・公領の実態把握と御家人役（大番役など）の公平な賦課に活用しました。"
+            },
+            {
+                category: "20. 執権政治・御成敗式目の総合確認 (No.20)",
+                question: "プリントNo.20（執権政治・御成敗式目）の内容に関する次の記述のうち、誤っているものはどれか？",
+                correctAnswer: "御成敗式目は1221年の承久の乱の直前に後鳥羽上皇が制定した全17箇条の憲法である。",
+                dummyAnswers: [
+                    "頼朝死後、北条氏は梶原景時・比企能員・畠山重忠・和田義盛ら有力御家人を次々と排除して執権の地位を確立した。",
+                    "1221年の承久の乱に勝利した幕府は、六波羅探題の設置や新補地頭の配置によって西国へと支配権を拡大した。",
+                    "3代執権・北条泰時は1225年に連署・評定衆を設置して合議体制を整え、1232年に最初の本格的武家法である御成敗式目を制定した。"
+                ],
+                explanation: "御成敗式目（貞永式目）は、承久の乱の11年後の「1232年（貞永元年）」に3代執権・北条泰時が制定した「全51箇条」の武家法典です（17箇条は聖徳太子の憲法十七条）。"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-indigo-700 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-indigo-700 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：執権政治＆御成敗式目マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！北条氏の他氏排斥から承久の乱の戦後処理、連署・評定衆の創設、御成敗式目の条文と泰時書状まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-indigo-100 text-indigo-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！承久の乱と御成敗式目の重要ポイントがしっかり身についています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-blue-100 text-blue-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント20要点まとめ」ボタンから、他氏排斥の順序や新補率法・御成敗式目の条文を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.20をもう一度チェック！北条氏の他氏排斥→承久の乱の原因と結果→泰時の執権政治確立→御成敗式目51箇条の順に整理して再挑戦しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
